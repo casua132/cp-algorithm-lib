@@ -1,0 +1,92 @@
+{
+	// Place your global snippets here. Each snippet is defined under a snippet name and has a scope, prefix, body and 
+	// description. Add comma separated ids of the languages where the snippet is applicable in the scope field. If scope 
+	// is left empty or omitted, the snippet gets applied to all languages. The prefix is what is 
+	// used to trigger the snippet and the body will be expanded and inserted. Possible variables are: 
+	// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. 
+	// Placeholders with the same ids are connected.
+	// Example:
+	// "Print to console": {
+	// 	"scope": "javascript,typescript",
+	// 	"prefix": "log",
+	// 	"body": [
+	// 		"console.log('$1');",
+	// 		"$2"
+	// 	],
+	// 	"description": "Log output to console"
+	// }
+	//
+	// You can also restrict snippets to specific files using include/exclude patterns:
+	// "Test snippet": {
+	// 	"scope": "javascript,typescript",
+	// 	"prefix": "test",
+	// 	"body": "test('$1', () => {\n\t$0\n});",
+	// 	"include": ["**/*.test.ts", "*.spec.ts"],
+	// 	"exclude": ["**/temp/*.ts"],
+	// 	"description": "Insert test block"
+	// }
+	"Sparse Table":{
+		"prefix": "spt",
+		"body": [
+			"const int N = 1e5 + 9;",
+			"",
+			"int t[N][18], a[N];",
+			"void build(int n) {",
+			"  for(int i = 1; i <= n; ++i) t[i][0] = a[i];",
+			"  for(int k = 1; k < 18; ++k) {",
+			"    for(int i = 1; i + (1 << k) - 1 <= n; ++i) {",
+			"      t[i][k] = min(t[i][k - 1], t[i + (1 << (k - 1))][k - 1]);",
+			"    }",
+			"  }",
+			"}",
+			"",
+			"int query(int l, int r) {",
+			"  int k = 31 - __builtin_clz(r - l + 1);",
+			"  return min(t[l][k], t[r - (1 << k) + 1][k]);",
+			"}",
+		]
+	},
+
+	"2D Sparse table":{
+		"prefix" : "tdspt",
+		"body":[
+			"const int N = 505, LG = 10;     // N: number of elements of array LG:logN",
+			"",
+			"int st[N][N][LG][LG];",
+			"int a[N][N], lg2[N];",
+			"",
+			"int yo(int x1, int y1, int x2, int y2) {",
+			"  x2++;",
+			"  y2++;",
+			"  int a = lg2[x2 - x1], b = lg2[y2 - y1];",
+			"  return max(",
+			"         max(st[x1][y1][a][b], st[x2 - (1 << a)][y1][a][b]),",
+			"         max(st[x1][y2 - (1 << b)][a][b], st[x2 - (1 << a)][y2 - (1 << b)][a][b])",
+			"       );",
+			"}",
+			"",
+			"void build(int n, int m) { // 0 indexed",
+			"  for (int i = 2; i < N; i++) lg2[i] = lg2[i >> 1] + 1;",
+			"  for (int i = 0; i < n; i++) {",
+			"    for (int j = 0; j < m; j++) {",
+			"      st[i][j][0][0] = a[i][j];",
+			"    }",
+			"  }",
+			"  for (int a = 0; a < LG; a++) {",
+			"    for (int b = 0; b < LG; b++) {",
+			"      if (a + b == 0) continue;",
+			"      for (int i = 0; i + (1 << a) <= n; i++) {",
+			"        for (int j = 0; j + (1 << b) <= m; j++) {",
+			"          if (!a) {",
+			"            st[i][j][a][b] = max(st[i][j][a][b - 1], st[i][j + (1 << (b - 1))][a][b - 1]);",
+			"          } else {",
+			"            st[i][j][a][b] = max(st[i][j][a - 1][b], st[i + (1 << (a - 1))][j][a - 1][b]);",
+			"          }",
+			"        }",
+			"      }",
+			"    }",
+			"  }",
+			"}",
+		]
+	}
+}
