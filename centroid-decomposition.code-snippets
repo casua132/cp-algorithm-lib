@@ -1,0 +1,61 @@
+{
+	// Place your global snippets here. Each snippet is defined under a snippet name and has a scope, prefix, body and 
+	// description. Add comma separated ids of the languages where the snippet is applicable in the scope field. If scope 
+	// is left empty or omitted, the snippet gets applied to all languages. The prefix is what is 
+	// used to trigger the snippet and the body will be expanded and inserted. Possible variables are: 
+	// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. 
+	// Placeholders with the same ids are connected.
+	// Example:
+	// "Print to console": {
+	// 	"scope": "javascript,typescript",
+	// 	"prefix": "log",
+	// 	"body": [
+	// 		"console.log('$1');",
+	// 		"$2"
+	// 	],
+	// 	"description": "Log output to console"
+	// }
+	//
+	// You can also restrict snippets to specific files using include/exclude patterns:
+	// "Test snippet": {
+	// 	"scope": "javascript,typescript",
+	// 	"prefix": "test",
+	// 	"body": "test('$1', () => {\n\t$0\n});",
+	// 	"include": ["**/*.test.ts", "*.spec.ts"],
+	// 	"exclude": ["**/temp/*.ts"],
+	// 	"description": "Insert test block"
+	// }
+	"Centroid-Decomposition":{
+		"prefix": "centroid_dcp",
+		"body":[
+			"set<int> G[N]; // adjacency list (note that this is stored in set, not vector)",
+			"int sz[N], pa[N];",
+			"",
+			"int dfs(int u, int p) {",
+			"  sz[u] = 1;",
+			"  for(auto v : G[u]) if(v != p) {",
+			"    sz[u] += dfs(v, u);",
+			"  }",
+			"  return sz[u];",
+			"}",
+			"int centroid(int u, int p, int n) {",
+			"  for(auto v : G[u]) if(v != p) {",
+			"    if(sz[v] > n / 2) return centroid(v, u, n);",
+			"  }",
+			"  return u;",
+			"}",
+			"void build(int u, int p) {",
+			"  int n = dfs(u, p);",
+			"  int c = centroid(u, p, n);",
+			"  if(p == -1) p = c;",
+			"  pa[c] = p;",
+			"",
+			"  vector<int> tmp(G[c].begin(), G[c].end());",
+			"  for(auto v : tmp) {",
+			"    G[c].erase(v); G[v].erase(c);",
+			"    build(v, c);",
+			"  }",
+			"}",			
+		]
+	}
+}

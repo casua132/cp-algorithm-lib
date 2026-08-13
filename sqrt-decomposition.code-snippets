@@ -1,0 +1,96 @@
+{
+	// Place your global snippets here. Each snippet is defined under a snippet name and has a scope, prefix, body and 
+	// description. Add comma separated ids of the languages where the snippet is applicable in the scope field. If scope 
+	// is left empty or omitted, the snippet gets applied to all languages. The prefix is what is 
+	// used to trigger the snippet and the body will be expanded and inserted. Possible variables are: 
+	// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. 
+	// Placeholders with the same ids are connected.
+	// Example:
+	// "Print to console": {
+	// 	"scope": "javascript,typescript",
+	// 	"prefix": "log",
+	// 	"body": [
+	// 		"console.log('$1');",
+	// 		"$2"
+	// 	],
+	// 	"description": "Log output to console"
+	// }
+	//
+	// You can also restrict snippets to specific files using include/exclude patterns:
+	// "Test snippet": {
+	// 	"scope": "javascript,typescript",
+	// 	"prefix": "test",
+	// 	"body": "test('$1', () => {\n\t$0\n});",
+	// 	"include": ["**/*.test.ts", "*.spec.ts"],
+	// 	"exclude": ["**/temp/*.ts"],
+	// 	"description": "Insert test block"
+	// }
+	"range sum query based on sqrt-decomposition":{
+		"prefix": "sqrtd-sum",
+		"body":[
+			"int sum = 0;",
+			"int c_l = l / len,   c_r = r / len;     // query [l, r], len: sqrt(n)",
+			"if (c_l == c_r)",
+			"    for (int i=l; i<=r; ++i)",
+			"        sum += a[i];",
+			"else {",
+			"    for (int i=l, end=(c_l+1)*len-1; i<=end; ++i)",
+			"        sum += a[i];",
+			"    for (int i=c_l+1; i<=c_r-1; ++i)",
+			"        sum += b[i];",
+			"    for (int i=c_r*len; i<=r; ++i)",
+			"        sum += a[i];",
+			"}",			
+		]
+	},
+	"range mode(max freq num) query based on mos algorithm":{
+		"prefix": "mos",
+		"body": [
+			"void remove(idx);  // TODO: remove value at idx from data structure",
+			"void add(idx);     // TODO: add value at idx from data structure",
+			"int get_answer();  // TODO: extract the current answer of the data structure",
+			"",
+			"int block_size;",
+			"",
+			"struct Query {",
+			"    int l, r, idx;",
+			"    bool operator<(Query other) const",
+			"    {",
+			"        return make_pair(l / block_size, r) <",
+			"               make_pair(other.l / block_size, other.r);",
+			"    }",
+			"};",
+			"",
+			"vector<int> mo_s_algorithm(vector<Query>& queries) {",
+			"    vector<int> answers(queries.size());",
+			"    sort(queries.begin(), queries.end());",
+			"",
+			"    // TODO: initialize data structure",
+			"",
+			"    int cur_l = 0;",
+			"    int cur_r = -1;",
+			"    // invariant: data structure will always reflect the range [cur_l, cur_r]",
+			"    for (Query q : queries) {",
+			"        while (cur_l > q.l) {",
+			"            cur_l--;",
+			"            add(cur_l);",
+			"        }",
+			"        while (cur_r < q.r) {",
+			"            cur_r++;",
+			"            add(cur_r);",
+			"        }",
+			"        while (cur_l < q.l) {",
+			"            remove(cur_l);",
+			"            cur_l++;",
+			"        }",
+			"        while (cur_r > q.r) {",
+			"            remove(cur_r);",
+			"            cur_r--;",
+			"        }",
+			"        answers[q.idx] = get_answer();",
+			"    }",
+			"    return answers;",
+			"}",
+		]
+	}
+}
